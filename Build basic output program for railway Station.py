@@ -788,16 +788,4 @@ ticket1.display_ticket()
 del ticket1
 
 
-class Car:
-    def __init__(self):
-        self.brand = "BMW"        # public
-        self._model = "X1"        # protected (convention)
-        self.__price = 5000000    # private
-
-c = Car()
-
-print(c.brand)      # allowed
-print(c._model)     # allowed but not recommended
-print(c.__price)    # not accessible directly
-
 
