@@ -1065,3 +1065,107 @@ with open("train_schedule.csv", "w", newline="") as file:
         ])
 
 print("CSV file created successfully.")
+
+
+
+import re
+
+class RailwayReservationSystem:
+
+    def __init__(self):
+        self.train_name = "Rajdhani Express"
+        self.available_seats = 5
+        self.passengers = []
+
+    def book_ticket(self, name, pnr, seat, fare):
+
+        passenger = {
+            "name": name,
+            "pnr": pnr,
+            "seat": seat,
+            "fare": fare
+        }
+
+        self.passengers.append(passenger)
+
+    def validate_ticket(self, pnr, seat):
+
+        pnr_pattern = r'^\d{8}$'
+        seat_pattern = r'^[A-Z][0-9]{1,2}$'
+
+        pnr_valid = re.fullmatch(pnr_pattern, pnr)
+        seat_valid = re.fullmatch(seat_pattern, seat)
+
+
+system = RailwayReservationSystem()
+
+
+system.book_ticket(
+   "Rahul Sharma",
+   "43821756",
+   "A1",
+   1200
+)
+
+system.book_ticket(
+   "Priya Singh",
+   "67934521",
+   "A2",
+   1200
+)
+
+print(system.passengers)
+
+
+for passenger in system.passengers:
+
+   result = system.validate_ticket(
+       passenger["pnr"],
+       passenger["seat"])
+
+   print(
+       passenger["name"],
+       "-",
+       result)
+   
+   
+print(
+   "Available Seats :",
+   system.available_seats)
+
+for passenger in system.passengers:
+
+    print("=" * 40)
+
+    print("Passenger :", passenger["name"])
+    print("PNR       :", passenger["pnr"])
+    print("Seat      :", passenger["seat"])
+    print("Fare      :", passenger["fare"])
+
+    print("=" * 40)
+
+print("\nBooking Summary")
+print("-" * 30)
+
+print(
+    "Total Passengers :",
+    len(system.passengers))
+
+print(
+    "Available Seats :",
+    system.available_seats)
+
+if system.available_seats > 0:
+    print("Reservation Status : Open")
+else:
+    print("Reservation Status : Full")
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
